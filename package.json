@@ -4,7 +4,10 @@
   "description": "",
   "private": true,
   "keywords": [],
-  "author": "",
+  "author": "Raniel Sobrinho - https://ranielsobrinho.vercel.app",
+  "scripts": {
+    "dev": "node --env-file=.env --import tsx --watch src/server.ts"
+  },
   "license": "ISC",
   "devEngines": {
     "packageManager": {
@@ -15,6 +18,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "fastify": "^5.12.8"
   },
   "devDependencies": {
