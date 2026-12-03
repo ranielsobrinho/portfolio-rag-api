@@ -18,6 +18,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@fastify/multipart": "^10.1.9",
     "@supabase/supabase-js": "^2.120.0",
     "fastify": "^5.12.8"
   },
