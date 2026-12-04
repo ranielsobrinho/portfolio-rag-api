@@ -148,7 +148,9 @@ app.post("/documents", { preHandler: requireAdmin }, async (request, reply) => {
     return reply.code(502).send({ error: "Could not save document metadata" });
   }
 
-  return reply.code(201).send({ id: document.id, path: data.path });
+  return reply
+    .code(201)
+    .send({ id: document.id, path: data.path, processing_status: "pending" });
 });
 
 await app.listen({ port: 4000 });
