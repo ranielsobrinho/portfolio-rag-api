@@ -117,7 +117,38 @@ app.post("/documents", { preHandler: requireAdmin }, async (request, reply) => {
     return reply.code(502).send({ error: "Could not storage the file" });
   }
 
-  return reply.code(201).send({ path: data.path });
+  const { data: document, error: insertError } = await storageClient
+    .from("documents")
+    .insert({
+      original_filename: file.filename,
+      storage_path: data.path,
+      content_type: contentType,
+      file_size_bytes: buffer.length,
+    })
+    .select("id")
+    .single();
+
+  if (insertError) {
+    request.log.error(
+      { err: insertError },
+      "Supabase document metadata insert failed",
+    );
+
+    const { error: cleanupError } = await storageClient.storage
+      .from("documents")
+      .remove([data.path]);
+
+    if (cleanupError) {
+      request.log.error(
+        { err: cleanupError, path: data.path },
+        "Supabase Storage cleanup failed",
+      );
+    }
+
+    return reply.code(502).send({ error: "Could not save document metadata" });
+  }
+
+  return reply.code(201).send({ id: document.id, path: data.path });
 });
 
 await app.listen({ port: 4000 });
